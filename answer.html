@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Answer Page</title>
+    <link rel="stylesheet" href="answer-styles.css">
+</head>
+<body>
+    <video id="webcam" autoplay playsinline muted></video>
+    <div class="container">
+        <header class="header">
+            <h1>Answer Portal</h1>
+            <span class="status" id="status">Waiting for questions...</span>
+        </header>
+
+        <div class="content">
+            <div class="question-section">
+                <h2>Question Received:</h2>
+                <div class="question-box" id="questionBox">
+                    <p class="empty-state">No question yet...</p>
+                </div>
+            </div>
+
+            <div class="answer-section">
+                <h2>Your Answer:</h2>
+                <textarea 
+                    class="answer-input" 
+                    id="answerInput" 
+                    placeholder="Type your answer here..."
+                    rows="6"
+                ></textarea>
+                <button class="send-btn" id="sendBtn">Send Answer Back</button>
+            </div>
+
+            <div class="history-section">
+                <h2>Conversation History:</h2>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No conversation yet...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="answer-script.js"></script>
+</body>
+</html>
