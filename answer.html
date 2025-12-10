@@ -8,11 +8,20 @@
 </head>
 <body>
     <video id="webcam" autoplay playsinline muted></video>
+    <input type="file" id="answerFileInput" accept="image/*" style="display:  none;" multiple>
     <div class="container">
-        <header class="header">
-            <h1>Answer Portal</h1>
-            <span class="status" id="status">Waiting for questions...</span>
-        </header>
+       <header class="header">
+    <h1>Answer Portal</h1>
+    <div class="header-controls">
+        <button class="stop-webcam-btn" id="stopWebcamBtn" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L23 23M17 8V6C17 4.34315 15.6569 3 14 3H6.6M7 7V17C7 18.6569 8.34315 20 10 20H14C15.6569 20 17 18.6569 17 17V16M23 16V8C23 6.89543 22.1046 6 21 6C19.8954 6 19 6.89543 19 8V16C19 17.1046 19.8954 18 21 18C22.1046 18 23 17.1046 23 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Stop Webcam
+        </button>
+        <span class="status" id="status">Waiting for questions...</span>
+    </div>
+</header>
 
         <div class="content">
             <div class="question-section">
@@ -30,6 +39,13 @@
                     placeholder="Type your answer here..."
                     rows="6"
                 ></textarea>
+                <div class="answer-controls">
+        <button class="attach-btn" id="answerAttachBtn" aria-label="Attach files">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21. 44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Attach Files
+        </button>
                 <button class="send-btn" id="sendBtn">Send Answer Back</button>
             </div>
 

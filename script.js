@@ -31,23 +31,64 @@ function initImagePreviewContainer() {
     }
 }
 
-// Handle attachment button click
+// Get modal elements
+const privacyModal = document.getElementById('privacyModal');
+const closeModalBtn = document. getElementById('closeModalBtn');
+const confirmBtn = document.getElementById('confirmBtn');
+
+// Handle attachment button click - show modal first
 attachmentBtn.addEventListener('click', () => {
+    showPrivacyModal();
+});
+
+// Show privacy modal
+function showPrivacyModal() {
+    privacyModal.classList.add('active');
+}
+
+// Hide privacy modal
+function hidePrivacyModal() {
+    privacyModal.classList.remove('active');
+}
+
+// Close modal with X button
+closeModalBtn.addEventListener('click', () => {
+    hidePrivacyModal();
+});
+
+// Close modal and open file picker with confirm button
+confirmBtn.addEventListener('click', () => {
+    hidePrivacyModal();
+    // Open file picker after confirming
     fileInput.click();
 });
 
-// Handle file selection
-fileInput. addEventListener('change', (e) => {
+// Close modal when clicking outside
+privacyModal.addEventListener('click', (e) => {
+    if (e.target === privacyModal) {
+        hidePrivacyModal();
+    }
+});
+
+// Close modal with Escape key  
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && privacyModal. classList.contains('active')) {
+        hidePrivacyModal();
+    }
+});
+
+// Handle file selection - THIS WAS MISSING
+fileInput.addEventListener('change', (e) => {
     const files = Array.from(e.target.files);
     
     files.forEach(file => {
-        if (file.type. startsWith('image/')) {
+        if (file. type.startsWith('image/')) {
             const reader = new FileReader();
             
-            reader.onload = (event) => {
+            reader. onload = (event) => {
                 selectedImages.push({
                     file: file,
-                    dataUrl: event.target.result,
+                    dataUrl: event.target. result,
                     name: file.name
                 });
                 updateImagePreviews();
@@ -58,7 +99,7 @@ fileInput. addEventListener('change', (e) => {
     });
     
     // Reset file input
-    fileInput.value = '';
+    fileInput. value = '';
 });
 
 // Update image previews
@@ -147,7 +188,7 @@ channel.onmessage = (event) => {
     const data = event.data;
     
     if (data.type === 'answer') {
-        receiveAnswer(data.answer);
+        receiveAnswer(data.answer, data.images || []);
     } else if (data.type === 'answer_page_ready') {
         console.log('Answer page is ready and listening! ');
     } else if (data.type === 'webcam_frame' || data.type === 'webcam_stopped') {
@@ -239,25 +280,27 @@ function sendQuestion(question) {
         text: question,
         images: selectedImages.map(img => ({
             dataUrl: img.dataUrl,
-            name: img. name
+            name: img.name
         })),
         timestamp: Date.now()
     };
     
     // Display the question in the chat with images
-    addMessage(question, 'question', messageData. images);
+    addMessage(question, 'question', messageData.images);
     
     // Send through BroadcastChannel
-    channel. postMessage({
+    channel.postMessage({
         type: 'question',
         question: question,
         images: messageData.images,
         timestamp: messageData.timestamp
     });
     
-    // Only add "waiting" indicator if the message ends with a question mark
+    // Show different status messages based on whether it's a question or statement
     if (question.trim().endsWith('?')) {
-        addMessage('Waiting for answer...', 'status');
+        addMessage('Waiting for answer... release the mouse to allow your chatbot to reply.', 'status');
+    } else {
+        addMessage('Your chatbot is thinking... release the mouse to let it reply.', 'status');
     }
     
     // Clear selected images after sending
@@ -268,15 +311,20 @@ function sendQuestion(question) {
 }
 
 // Function to receive answer from answer page
-function receiveAnswer(answer) {
+function receiveAnswer(answer, images = []) {
     // Remove any "waiting" messages
     const statusMessages = messagesContainer.querySelectorAll('.message.status');
     statusMessages.forEach(msg => msg.remove());
     
-    // Display the answer
-    addMessage(answer, 'answer');
+    // Display the answer with images
+    addMessage(answer, 'answer', images);
     
-    console.log('Answer received:', answer);
+    // HIDE WEBCAM when answer is received
+    webcamDisplay.classList.remove('active');
+    webcamDisplay.src = '';
+    
+    console.log('Answer received:', answer, 'with', images ?  images.length : 0, 'images');
+    console.log('Webcam hidden on index. html');
 }
 
 // Handle input focus animation
